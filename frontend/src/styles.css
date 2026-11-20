@@ -1,0 +1,156 @@
+:root {
+  --bg: #fdf8f3;
+  --card: #ffffff;
+  --text: #3b3027;
+  --muted: #8c7b6b;
+  --line: #eadfd3;
+  --primary: #f08a4b;
+  --primary-dark: #d96f2f;
+  --danger: #d9480f;
+  --memorial: #8e7cc3;
+  --radius: 14px;
+  font-family: 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--primary-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 1.4rem; margin: 0 0 12px; }
+h2 { font-size: 1.1rem; margin: 16px 0 8px; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+.container { max-width: 640px; margin: 0 auto; padding: 20px 16px 60px; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.error { color: var(--danger); margin: 4px 0; }
+.danger { color: var(--danger) !important; }
+.push-right { margin-left: auto; }
+
+/* ヘッダー */
+.header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+.header-inner { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.logo { font-weight: bold; font-size: 1.15rem; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+.logo:hover { text-decoration: none; }
+.nav { display: flex; gap: 16px; }
+.nav a { color: var(--muted); padding: 4px 2px; }
+.nav a.active { color: var(--primary-dark); font-weight: bold; border-bottom: 2px solid var(--primary); }
+.header-user { margin-left: auto; display: flex; gap: 12px; align-items: center; font-size: 0.9rem; }
+
+/* アイコン */
+.icon { flex-shrink: 0; vertical-align: -0.125em; }
+.brand-icon { color: var(--primary); }
+.text-icon { color: var(--muted); margin-right: 4px; }
+.memorial-mark { display: inline-flex; color: var(--memorial); }
+
+/* 部品 */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.btn {
+  display: inline-block; background: var(--primary); color: #fff; border: none; border-radius: 999px;
+  padding: 8px 20px; font-size: 0.95rem; font-weight: bold; cursor: pointer; text-align: center;
+}
+.btn:hover { background: var(--primary-dark); text-decoration: none; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn-secondary { background: #fff; color: var(--primary-dark); border: 1px solid var(--primary); }
+.btn-secondary:hover { background: #fff3ea; }
+.btn-link { background: none; border: none; color: var(--muted); cursor: pointer; padding: 0; font-size: inherit; }
+.btn-link:hover { text-decoration: underline; }
+.btn-icon {
+  background: none; border: none; cursor: pointer; font-size: 1rem; padding: 4px 8px;
+  border-radius: 999px; color: var(--text); display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-icon:hover { background: #fff3ea; text-decoration: none; }
+.badge { display: inline-flex; align-items: center; gap: 3px; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+.badge-memorial { background: #efeafc; color: var(--memorial); }
+
+input, select, textarea {
+  font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+  background: #fff; width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #ffd2b3; border-color: var(--primary); }
+textarea { resize: vertical; }
+
+.avatar {
+  border-radius: 50%; object-fit: cover; flex-shrink: 0; display: inline-flex; align-items: center;
+  justify-content: center; background: #fff3ea; border: 2px solid #fff;
+}
+.avatar-placeholder { color: var(--primary); }
+.avatar-memorial { filter: saturate(0.6); border-color: #d9d0f5; }
+
+/* フォーム */
+.form { display: flex; flex-direction: column; gap: 14px; }
+.form h2 { margin: 0; }
+.form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+.form label.checkbox, label.checkbox { flex-direction: row; align-items: center; gap: 8px; }
+.checkbox input { width: auto; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+legend { font-size: 0.9rem; padding: 0 4px; }
+.birthday-inputs { display: flex; align-items: center; gap: 6px; }
+.birthday-inputs input { width: 80px; }
+.birthday-inputs input:first-child { width: 170px; }
+.file-label {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--primary-dark); border: 1px dashed var(--primary);
+  border-radius: 999px; padding: 6px 14px; font-size: 0.9rem;
+}
+
+/* 認証 */
+.auth-page { max-width: 400px; margin: 60px auto; padding: 0 16px; }
+.auth-title { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 1.8rem; }
+
+/* タイムライン */
+.feed { display: flex; flex-direction: column; gap: 16px; }
+.composer { display: flex; flex-direction: column; gap: 10px; }
+.composer-row { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+.composer-row label:not(.file-label) { display: flex; flex-direction: column; font-size: 0.85rem; gap: 4px; }
+.composer-preview { max-height: 240px; object-fit: contain; border-radius: 10px; background: #faf5ef; }
+.empty { text-align: center; }
+
+.post-card { padding: 0; overflow: hidden; }
+.post-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+.post-pet { display: flex; align-items: center; gap: 10px; color: var(--text); }
+.post-image { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #faf5ef; }
+.post-body { padding: 8px 14px 14px; }
+.post-actions { display: flex; align-items: center; gap: 4px; margin-left: -8px; }
+.btn-icon.liked { color: #e03131; }
+.caption { margin: 6px 0 0; white-space: pre-wrap; }
+
+/* ペット一覧 */
+.search { display: flex; gap: 8px; }
+.search input { flex: 1; }
+.pet-list { display: flex; flex-direction: column; gap: 10px; }
+.pet-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.pet-item-main { display: flex; align-items: center; gap: 12px; color: var(--text); flex: 1; }
+.pet-item-main:hover { text-decoration: none; }
+.section-head { display: flex; justify-content: space-between; align-items: center; }
+.section-head h1 { margin: 0; }
+
+/* プロフィール */
+.profile { display: flex; gap: 20px; align-items: flex-start; }
+.profile-memorial { background: linear-gradient(180deg, #f6f3ff, #fff); }
+.profile-info { flex: 1; }
+.profile-info h1 { margin-bottom: 4px; }
+.profile-info p { margin: 4px 0; }
+.profile-stats { display: flex; gap: 16px; }
+.bio { white-space: pre-wrap; }
+.profile-actions { display: flex; gap: 8px; margin-top: 10px; }
+.avatar-edit { display: flex; align-items: center; gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.grid-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+
+/* コメント */
+.comments h2 { margin-top: 0; }
+.comments ul { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.comment { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.comment p { margin: 2px 0; }
+.comment-form { display: flex; gap: 8px; }
+.comment-form input { flex: 1; }
+
+@media (max-width: 560px) {
+  .profile { flex-direction: column; align-items: center; text-align: center; }
+  .profile-stats, .profile-actions { justify-content: center; }
+  .header-user .muted { display: none; }
+}
