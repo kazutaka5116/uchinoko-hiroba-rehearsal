@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # イメージをビルドして ECR に push し、SSM で EC2 に docker compose up を指示する。
-# CI の deploy ジョブ（CodeBuild のランナー）から実行する。AWS の権限は CodeBuild のロールのものを使う。
+# CI の deploy ジョブから実行する。AWS の権限は、OIDC で引き受けたロール（aws-actions/configure-aws-credentials）のものを使う。
 # 必要な環境変数（講師が GitHub のリポジトリの変数に設定する）：
 #   AWS_REGION, ECR_BACKEND_REPO, ECR_WEB_REPO, DEPLOY_INSTANCE_ID
 set -euo pipefail
