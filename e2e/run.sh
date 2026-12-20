@@ -17,10 +17,8 @@ export BASE_URL="http://localhost:$FRONTEND_PORT"
 export DATABASE_URL="postgres://hiroba:hiroba@localhost:$DB_PORT/hiroba"
 export SEED_SQL="$TMP_DIR/seed.sql"
 
-if ! docker info >/dev/null 2>&1; then
-  echo "Docker が起動していません。Docker Desktop などを起動してから、もう一度実行してください" >&2
-  exit 1
-fi
+source "$ROOT_DIR/scripts/container.sh"
+require_engine
 
 for port in $DB_PORT $BACKEND_PORT $FRONTEND_PORT; do
   if lsof -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
@@ -55,12 +53,12 @@ cleanup() {
   echo "==> E2E 環境を停止します"
   kill_descendants $$
   wait 2>/dev/null || true
-  docker compose down >/dev/null 2>&1 || true
+  "$ENGINE" compose down >/dev/null 2>&1 || true
 }
 trap cleanup INT TERM EXIT
 
-echo "==> DB を起動します（:${DB_PORT}）"
-docker compose up -d --wait db
+echo "==> DB を起動します（:${DB_PORT}、${ENGINE}）"
+"$ENGINE" compose up -d --wait db
 
 echo "==> バックエンドを起動します（:${BACKEND_PORT}、ログ：e2e/.tmp/backend.log）"
 (
@@ -107,7 +105,7 @@ if [ "$page" != "200" ] || [ "$proxy" != "200" ]; then
 fi
 
 # 各シナリオの前にこの状態へ戻すため、サンプルデータ投入直後の DB をダンプしておく
-docker compose exec -T db pg_dump -U hiroba --data-only --inserts --exclude-table=flyway_schema_history hiroba \
+"$ENGINE" compose exec -T db pg_dump -U hiroba --data-only --inserts --exclude-table=flyway_schema_history hiroba \
   >"$SEED_SQL"
 
 echo "==> Cucumber を実行します"

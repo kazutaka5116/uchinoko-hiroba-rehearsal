@@ -5,7 +5,7 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.springframework.context.annotation.Bean;
 import org.testcontainers.containers.PostgreSQLContainer;
 
-/** テスト用の PostgreSQL を Docker で起動する（Docker が必要）。 */
+/** テスト用の PostgreSQL をコンテナで起動する（Podman か Docker が必要。Podman では DOCKER_HOST を Podman のソケットにする）。 */
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfig {
 
