@@ -1,6 +1,0 @@
-**/node_modules
-**/target
-**/dist
-backend/uploads
-e2e
-.git

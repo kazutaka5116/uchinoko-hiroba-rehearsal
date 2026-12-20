@@ -84,16 +84,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # AWS の環境と vars ができたら、次の2つに置き換える
+      # - aws-actions/configure-aws-credentials@v4（role-to-assume: vars.AWS_ROLE_ARN、aws-region: vars.AWS_REGION）
+      # - ./deploy/deploy.sh（env：AWS_REGION・ECR_BACKEND_REPO・ECR_WEB_REPO・DEPLOY_INSTANCE_ID を vars から）
       - name: AWS のロールを引き受ける（鍵は使わない）
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+        run: echo "TODO aws-actions/configure-aws-credentials"
 
       - name: AWS の EC2 にデプロイする
-        run: ./deploy/deploy.sh
-        env:
-          AWS_REGION: ${{ vars.AWS_REGION }}
-          ECR_BACKEND_REPO: ${{ vars.ECR_BACKEND_REPO }}
-          ECR_WEB_REPO: ${{ vars.ECR_WEB_REPO }}
-          DEPLOY_INSTANCE_ID: ${{ vars.DEPLOY_INSTANCE_ID }}
+        run: echo "TODO ./deploy/deploy.sh"
