@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 source scripts/container.sh
 require_engine
 
-echo "==> DB を起動します（$ENGINE）"
+echo "==> DB を起動します（${ENGINE}）"
 "$ENGINE" compose up -d --wait db
 
 if [ ! -d frontend/node_modules ]; then
