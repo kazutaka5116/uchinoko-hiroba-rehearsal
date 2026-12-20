@@ -46,7 +46,7 @@ uchinoko-hiroba/
 
 - Java 21
 - Node.js 20.19 以上（22 以上を推奨）
-- Podman と docker-compose（`brew install podman docker-compose`。初回だけ `podman machine init`）。Podman がなければ Docker を使う
+- Podman と docker-compose（`brew install podman docker-compose`。初回だけ `podman machine init`）。Linux では Docker を使う（`CONTAINER_ENGINE=podman` で Podman にもできる）
 
 ## 起動方法
 
