@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # プルリクエストは新しい push で古い実行を止める。main のデプロイは途中で止めない
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # H-3 で ./check.sh を作ったら、ここを ./check.sh に置き換える
+      - name: 整形・検査・API のテスト（./check.sh）
+        run: echo "TODO ./check.sh"
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # H-3 で e2e/ を作ったら、ここを working-directory: e2e と npm test に置き換える
+      - name: E2E（Cucumber＋Playwright）
+        run: echo "TODO cd e2e && npm test"
+
+      - name: 失敗したら、Cucumber のレポートとログを残す
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: |
+            e2e/reports/
+            e2e/.tmp/*.log
+          if-no-files-found: ignore
+
+  deploy:
+    # main への push で、check と e2e が通ったときだけデプロイする
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      # OIDC で AWS のロールを引き受けるために、トークンを発行する
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      # AWS の環境と vars ができたら、次の2つに置き換える
+      # - aws-actions/configure-aws-credentials@v4（role-to-assume: vars.AWS_ROLE_ARN、aws-region: vars.AWS_REGION）
+      # - ./deploy/deploy.sh（env：AWS_REGION・ECR_BACKEND_REPO・ECR_WEB_REPO・DEPLOY_INSTANCE_ID を vars から）
+      - name: AWS のロールを引き受ける（鍵は使わない）
+        run: echo "TODO aws-actions/configure-aws-credentials"
+
+      - name: AWS の EC2 にデプロイする
+        run: echo "TODO ./deploy/deploy.sh"
