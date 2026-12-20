@@ -17,11 +17,11 @@
 | --- | --- |
 | バックエンド | Java 21 / Spring Boot 3.5 / Spring Security / Spring Data JPA / Flyway |
 | フロントエンド | React 19 / TypeScript / Vite / React Router |
-| DB | PostgreSQL 16（Docker Compose） |
+| DB | PostgreSQL 16（Podman と compose。Docker でも動く） |
 
 ```
 uchinoko-hiroba/
-├── docker-compose.yml   # PostgreSQL
+├── docker-compose.yml   # PostgreSQL（podman compose で起動する）
 ├── backend/             # Spring Boot（REST API、ポート 8080）
 │   └── src/main/java/jp/uchinoko/hiroba/
 │       ├── auth/        # 登録・ログイン・セキュリティ設定
@@ -46,17 +46,17 @@ uchinoko-hiroba/
 
 - Java 21
 - Node.js 20.19 以上（22 以上を推奨）
-- Docker（Docker Desktop など）
+- Podman と docker-compose（`brew install podman docker-compose`。初回だけ `podman machine init`）。Podman がなければ Docker を使う
 
 ## 起動方法
 
-Docker を起動しておき、次のコマンドを実行します。
+Podman のマシンを起動しておき（`podman machine start`）、次のコマンドを実行します。
 
 ```bash
 ./dev.sh
 ```
 
-DB の起動（準備完了まで待つ）、`npm install`（初回のみ）、バックエンドとフロントエンドの起動をまとめて行います。ログには `[backend]` `[frontend]` が付きます。Ctrl+C でバックエンドとフロントエンドが止まります（DB は動いたままです。止めるときは `docker compose down`）。
+DB の起動（準備完了まで待つ）、`npm install`（初回のみ）、バックエンドとフロントエンドの起動をまとめて行います。ログには `[backend]` `[frontend]` が付きます。Ctrl+C でバックエンドとフロントエンドが止まります（DB は動いたままです。止めるときは `podman compose down`）。
 
 http://localhost:5173 を開きます。
 
@@ -66,7 +66,7 @@ http://localhost:5173 を開きます。
 
 ```bash
 # 1. DB を起動する
-docker compose up -d
+podman compose up -d
 
 # 2. バックエンドを起動する
 cd backend
@@ -91,9 +91,9 @@ npm run dev
 ### データを初期状態に戻す
 
 ```bash
-docker compose down -v      # DB のデータを消す
+podman compose down -v      # DB のデータを消す
 rm -rf backend/uploads      # アップロードした画像を消す
-docker compose up -d        # 次にバックエンドを起動すると、サンプルデータが入り直す
+podman compose up -d        # 次にバックエンドを起動すると、サンプルデータが入り直す
 ```
 
 ## 型チェック

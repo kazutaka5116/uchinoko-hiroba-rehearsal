@@ -4,13 +4,11 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-if ! docker info >/dev/null 2>&1; then
-  echo "Docker が起動していません。Docker Desktop などを起動してから、もう一度実行してください" >&2
-  exit 1
-fi
+source scripts/container.sh
+require_engine
 
-echo "==> DB を起動します"
-docker compose up -d --wait db
+echo "==> DB を起動します（${ENGINE}）"
+"$ENGINE" compose up -d --wait db
 
 if [ ! -d frontend/node_modules ]; then
   echo "==> フロントエンドの依存パッケージをインストールします"
