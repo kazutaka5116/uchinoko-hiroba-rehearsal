@@ -4,9 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 概要
 
-「うちの子ひろば」は、飼い主がペットのアカウントを作って写真を投稿し合うペット SNS。AI 駆動開発ワークショップの題材で、コミットメッセージにある H-1〜H-4 はワークショップの段階を指す（例：CI の `ci.yml` は H-4 で受講者が AI に作らせるため、あえて置いていない）。コード中のコメント・エラーメッセージ・UI 文言はすべて日本語で書く。
+「うちの子ひろば」は、飼い主がペットのアカウントを作って写真を投稿し合うペット SNS。AI 駆動開発ワークショップの題材で、コミットメッセージにある H-1〜H-4 はワークショップの段階を指す。コード中のコメント・エラーメッセージ・UI 文言はすべて日本語で書く。
 
 画面に関わる変更は `cd e2e && npm test` を通す（E2E は Hook で実行されない）。
+
+CI は `.github/workflows/ci.yml`。手元と同じ `./check.sh` と E2E を回し、main に入ると AWS にデプロイする。
 
 - バックエンド：Java 21 / Spring Boot 3.5 / Spring Security / Spring Data JPA / Flyway（`backend/`、ポート 8080）
 - フロントエンド：React 19 / TypeScript / Vite / React Router 7（`frontend/`、ポート 5173）

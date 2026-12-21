@@ -2,6 +2,7 @@ package jp.uchinoko.hiroba.post;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import jp.uchinoko.hiroba.common.Times;
 import jp.uchinoko.hiroba.user.User;
 
 @Entity
@@ -36,7 +37,7 @@ public class Comment {
 
     @PrePersist
     void onCreate() {
-        createdAt = Instant.now();
+        createdAt = Times.now();
     }
 
     public Long getId() {

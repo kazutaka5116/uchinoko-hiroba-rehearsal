@@ -2,6 +2,7 @@ package jp.uchinoko.hiroba.post;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import jp.uchinoko.hiroba.common.Times;
 import jp.uchinoko.hiroba.pet.Pet;
 
 /** ペットとしての投稿（写真＋ひとこと）。 */
@@ -36,7 +37,7 @@ public class Post {
     @PrePersist
     void onCreate() {
         if (createdAt == null) {
-            createdAt = Instant.now();
+            createdAt = Times.now();
         }
     }
 

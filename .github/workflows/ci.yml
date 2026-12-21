@@ -1,0 +1,88 @@
+# CI：手元と同じコマンド（./check.sh と cd e2e && npm test）を実行し、main への push で通ったらデプロイする
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            e2e/package-lock.json
+            api-tests/package-lock.json
+
+      - name: 確認をまとめて実行する
+        run: ./check.sh
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            e2e/package-lock.json
+
+      - name: E2E テストを実行する
+        working-directory: e2e
+        run: npm test
+
+      - name: Cucumber のレポートを残す
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: cucumber-report
+          path: e2e/reports/
+
+  deploy:
+    needs: [check, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: AWS の認証（OIDC でロールを引き受ける）
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: デプロイする
+        run: deploy/deploy.sh
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          ECR_BACKEND_REPO: ${{ vars.ECR_BACKEND_REPO }}
+          ECR_WEB_REPO: ${{ vars.ECR_WEB_REPO }}
+          DEPLOY_INSTANCE_ID: ${{ vars.DEPLOY_INSTANCE_ID }}
