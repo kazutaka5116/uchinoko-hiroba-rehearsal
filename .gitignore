@@ -6,6 +6,9 @@ backend/uploads/
 frontend/node_modules/
 frontend/dist/
 
+# api-tests
+api-tests/node_modules/
+
 # IDE / OS
 .idea/
 .vscode/

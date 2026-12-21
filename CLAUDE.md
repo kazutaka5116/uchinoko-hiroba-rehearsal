@@ -34,6 +34,10 @@ cd frontend && npm run build      # 型チェック + 本番ビルド
 
 ブラウザは `http://localhost:5173` だけにアクセスし、`/api` は Vite の開発サーバーがバックエンドへプロキシする（転送先は環境変数 `API_URL` で変更可、`frontend/vite.config.ts`）。そのため、フロントとバックは同一オリジンとして動き、CORS 設定は無い。
 
+### API 仕様書
+
+API 仕様書は `docs/openapi.yaml`。正はコードで、仕様書はコードから作った読むための資料。API を変えたら、コードから作り直して `npx @redocly/cli lint docs/openapi.yaml` を通す。
+
 ### 認証（`backend/.../auth/`）
 
 - セッション Cookie 方式（`SameSite=Lax`、HttpOnly）。CSRF はワークショップ用の簡略化として無効化している
