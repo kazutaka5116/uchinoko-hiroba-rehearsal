@@ -2,6 +2,7 @@ package jp.uchinoko.hiroba.pet;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import jp.uchinoko.hiroba.common.Times;
 import jp.uchinoko.hiroba.user.User;
 
 /** ペットのアカウント。 */
@@ -62,7 +63,7 @@ public class Pet {
 
     @PrePersist
     void onCreate() {
-        createdAt = Instant.now();
+        createdAt = Times.now();
     }
 
     public boolean isOwnedBy(Long userId) {

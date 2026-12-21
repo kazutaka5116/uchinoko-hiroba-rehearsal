@@ -1,7 +1,7 @@
 package jp.uchinoko.hiroba.seed;
 
 import java.time.Duration;
-import java.time.Instant;
+import jp.uchinoko.hiroba.common.Times;
 import jp.uchinoko.hiroba.follow.Follow;
 import jp.uchinoko.hiroba.follow.FollowRepository;
 import jp.uchinoko.hiroba.pet.Pet;
@@ -144,7 +144,7 @@ public class DataSeeder implements ApplicationRunner {
 
     private Post post(Pet pet, String caption, String imageKey, int hoursAgo) {
         Post post = new Post(pet, caption, imageKey);
-        post.setCreatedAt(Instant.now().minus(Duration.ofHours(hoursAgo)));
+        post.setCreatedAt(Times.now().minus(Duration.ofHours(hoursAgo)));
         return posts.save(post);
     }
 
