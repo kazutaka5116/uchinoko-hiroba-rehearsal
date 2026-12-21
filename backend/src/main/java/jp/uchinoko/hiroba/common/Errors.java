@@ -5,8 +5,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 public final class Errors {
 
-    private Errors() {
-    }
+    private Errors() {}
 
     public static ResponseStatusException notFound(String what) {
         return new ResponseStatusException(HttpStatus.NOT_FOUND, what + "が見つかりません");

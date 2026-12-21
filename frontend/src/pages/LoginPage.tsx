@@ -30,8 +30,10 @@ export function LoginPage() {
 
   return (
     <div className="auth-page">
-      <h1 className="auth-title"><Icon name="paw" className="brand-icon" />
-        うちの子ひろば</h1>
+      <h1 className="auth-title">
+        <Icon name="paw" className="brand-icon" />
+        うちの子ひろば
+      </h1>
       <p className="muted center">うちの子の毎日を、みんなでシェアしよう</p>
       <form className="card form" onSubmit={handleSubmit}>
         <h2>ログイン</h2>

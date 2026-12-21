@@ -8,11 +8,11 @@ services:
       POSTGRES_USER: hiroba
       POSTGRES_PASSWORD: hiroba
     ports:
-      - "15432:5432"
+      - '15432:5432'
     tmpfs:
       - /var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U hiroba -d hiroba"]
+      test: ['CMD-SHELL', 'pg_isready -U hiroba -d hiroba']
       interval: 2s
       timeout: 3s
       retries: 30

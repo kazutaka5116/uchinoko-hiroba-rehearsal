@@ -38,8 +38,10 @@ export function RegisterPage() {
 
   return (
     <div className="auth-page">
-      <h1 className="auth-title"><Icon name="paw" className="brand-icon" />
-        うちの子ひろば</h1>
+      <h1 className="auth-title">
+        <Icon name="paw" className="brand-icon" />
+        うちの子ひろば
+      </h1>
       <form className="card form" onSubmit={handleSubmit}>
         <h2>新規登録</h2>
         <label>

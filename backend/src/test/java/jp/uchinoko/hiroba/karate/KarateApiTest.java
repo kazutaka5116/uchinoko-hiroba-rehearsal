@@ -1,5 +1,7 @@
 package jp.uchinoko.hiroba.karate;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.intuit.karate.Results;
 import com.intuit.karate.Runner;
 import jp.uchinoko.hiroba.TestcontainersConfig;
@@ -8,8 +10,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Karate による API テスト。

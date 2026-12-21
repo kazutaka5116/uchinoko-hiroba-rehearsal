@@ -1,5 +1,12 @@
 package jp.uchinoko.hiroba.pet;
 
+import java.time.DateTimeException;
+import java.time.LocalDate;
+import java.time.MonthDay;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import jp.uchinoko.hiroba.common.Counts;
 import jp.uchinoko.hiroba.common.Errors;
 import jp.uchinoko.hiroba.follow.FollowRepository;
@@ -15,14 +22,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.time.DateTimeException;
-import java.time.LocalDate;
-import java.time.MonthDay;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-
 @Service
 @Transactional(readOnly = true)
 public class PetService {
@@ -33,8 +32,12 @@ public class PetService {
     private final PostRepository posts;
     private final ImageStorage images;
 
-    public PetService(PetRepository pets, UserRepository users, FollowRepository follows,
-                      PostRepository posts, ImageStorage images) {
+    public PetService(
+            PetRepository pets,
+            UserRepository users,
+            FollowRepository follows,
+            PostRepository posts,
+            ImageStorage images) {
         this.pets = pets;
         this.users = users;
         this.follows = follows;
@@ -135,23 +138,25 @@ public class PetService {
         Map<Long, Long> postCounts = Counts.toMap(posts.countByPetIds(ids));
         Set<Long> followed = new HashSet<>(follows.findFollowedPetIds(viewerId));
 
-        return list.stream().map(pet -> {
-            boolean mine = pet.isOwnedBy(viewerId);
-            return new PetResponse(
-                    pet.getId(),
-                    pet.getName(),
-                    pet.getSpecies(),
-                    pet.getBio(),
-                    ImageStorage.url(pet.getAvatarKey()),
-                    UserSummary.from(pet.getOwner()),
-                    birthdayVisibleTo(pet, mine),
-                    pet.isBirthdayPublic(),
-                    pet.isMemorial(),
-                    followerCounts.getOrDefault(pet.getId(), 0L),
-                    postCounts.getOrDefault(pet.getId(), 0L),
-                    followed.contains(pet.getId()),
-                    mine);
-        }).toList();
+        return list.stream()
+                .map(pet -> {
+                    boolean mine = pet.isOwnedBy(viewerId);
+                    return new PetResponse(
+                            pet.getId(),
+                            pet.getName(),
+                            pet.getSpecies(),
+                            pet.getBio(),
+                            ImageStorage.url(pet.getAvatarKey()),
+                            UserSummary.from(pet.getOwner()),
+                            birthdayVisibleTo(pet, mine),
+                            pet.isBirthdayPublic(),
+                            pet.isMemorial(),
+                            followerCounts.getOrDefault(pet.getId(), 0L),
+                            postCounts.getOrDefault(pet.getId(), 0L),
+                            followed.contains(pet.getId()),
+                            mine);
+                })
+                .toList();
     }
 
     private static Birthday birthdayVisibleTo(Pet pet, boolean viewerIsOwner) {
