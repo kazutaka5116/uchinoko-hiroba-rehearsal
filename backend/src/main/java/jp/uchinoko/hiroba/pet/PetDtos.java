@@ -10,8 +10,7 @@ import jp.uchinoko.hiroba.user.UserSummary;
 
 public final class PetDtos {
 
-    private PetDtos() {
-    }
+    private PetDtos() {}
 
     /** ペットの登録・更新。誕生日は年・月・日を別々に受け取る（年は省略できる）。 */
     public record PetRequest(
@@ -22,26 +21,20 @@ public final class PetDtos {
             @Min(1) @Max(12) Integer birthMonth,
             @Min(1) @Max(31) Integer birthDay,
             boolean birthdayPublic,
-            boolean memorial) {
-    }
+            boolean memorial) {}
 
     /** 誕生日。年が不明な場合、year は null。 */
-    public record Birthday(
-            Integer year,
-            int month,
-            int day) {
-    }
+    public record Birthday(Integer year, int month, int day) {}
 
-    public record PetSummary(
-            Long id,
-            String name,
-            Species species,
-            String avatarUrl,
-            boolean memorial) {
+    public record PetSummary(Long id, String name, Species species, String avatarUrl, boolean memorial) {
 
         public static PetSummary from(Pet pet) {
-            return new PetSummary(pet.getId(), pet.getName(), pet.getSpecies(),
-                    ImageStorage.url(pet.getAvatarKey()), pet.isMemorial());
+            return new PetSummary(
+                    pet.getId(),
+                    pet.getName(),
+                    pet.getSpecies(),
+                    ImageStorage.url(pet.getAvatarKey()),
+                    pet.isMemorial());
         }
     }
 
@@ -62,6 +55,5 @@ public final class PetDtos {
             long followerCount,
             long postCount,
             boolean followedByMe,
-            boolean mine) {
-    }
+            boolean mine) {}
 }

@@ -1,10 +1,9 @@
 package jp.uchinoko.hiroba.follow;
 
 import jakarta.persistence.*;
+import java.time.Instant;
 import jp.uchinoko.hiroba.pet.Pet;
 import jp.uchinoko.hiroba.user.User;
-
-import java.time.Instant;
 
 /** ユーザーがペットをフォローしていること。 */
 @Entity
@@ -26,8 +25,7 @@ public class Follow {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
-    protected Follow() {
-    }
+    protected Follow() {}
 
     public Follow(User follower, Pet pet) {
         this.follower = follower;
@@ -39,8 +37,19 @@ public class Follow {
         createdAt = Instant.now();
     }
 
-    public Long getId() { return id; }
-    public User getFollower() { return follower; }
-    public Pet getPet() { return pet; }
-    public Instant getCreatedAt() { return createdAt; }
+    public Long getId() {
+        return id;
+    }
+
+    public User getFollower() {
+        return follower;
+    }
+
+    public Pet getPet() {
+        return pet;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 }

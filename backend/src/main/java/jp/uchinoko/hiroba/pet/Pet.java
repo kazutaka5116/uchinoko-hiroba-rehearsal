@@ -1,9 +1,8 @@
 package jp.uchinoko.hiroba.pet;
 
 import jakarta.persistence.*;
-import jp.uchinoko.hiroba.user.User;
-
 import java.time.Instant;
+import jp.uchinoko.hiroba.user.User;
 
 /** ペットのアカウント。 */
 @Entity
@@ -53,8 +52,7 @@ public class Pet {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
-    protected Pet() {
-    }
+    protected Pet() {}
 
     public Pet(User owner, String name, Species species) {
         this.owner = owner;
@@ -81,22 +79,75 @@ public class Pet {
         this.birthDay = day;
     }
 
-    public Long getId() { return id; }
-    public User getOwner() { return owner; }
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-    public Species getSpecies() { return species; }
-    public void setSpecies(Species species) { this.species = species; }
-    public String getBio() { return bio; }
-    public void setBio(String bio) { this.bio = bio; }
-    public String getAvatarKey() { return avatarKey; }
-    public void setAvatarKey(String avatarKey) { this.avatarKey = avatarKey; }
-    public Integer getBirthYear() { return birthYear; }
-    public Integer getBirthMonth() { return birthMonth; }
-    public Integer getBirthDay() { return birthDay; }
-    public boolean isBirthdayPublic() { return birthdayPublic; }
-    public void setBirthdayPublic(boolean birthdayPublic) { this.birthdayPublic = birthdayPublic; }
-    public boolean isMemorial() { return memorial; }
-    public void setMemorial(boolean memorial) { this.memorial = memorial; }
-    public Instant getCreatedAt() { return createdAt; }
+    public Long getId() {
+        return id;
+    }
+
+    public User getOwner() {
+        return owner;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Species getSpecies() {
+        return species;
+    }
+
+    public void setSpecies(Species species) {
+        this.species = species;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+    public String getAvatarKey() {
+        return avatarKey;
+    }
+
+    public void setAvatarKey(String avatarKey) {
+        this.avatarKey = avatarKey;
+    }
+
+    public Integer getBirthYear() {
+        return birthYear;
+    }
+
+    public Integer getBirthMonth() {
+        return birthMonth;
+    }
+
+    public Integer getBirthDay() {
+        return birthDay;
+    }
+
+    public boolean isBirthdayPublic() {
+        return birthdayPublic;
+    }
+
+    public void setBirthdayPublic(boolean birthdayPublic) {
+        this.birthdayPublic = birthdayPublic;
+    }
+
+    public boolean isMemorial() {
+        return memorial;
+    }
+
+    public void setMemorial(boolean memorial) {
+        this.memorial = memorial;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 }

@@ -1,9 +1,8 @@
 package jp.uchinoko.hiroba.post;
 
 import jakarta.persistence.*;
-import jp.uchinoko.hiroba.pet.Pet;
-
 import java.time.Instant;
+import jp.uchinoko.hiroba.pet.Pet;
 
 /** ペットとしての投稿（写真＋ひとこと）。 */
 @Entity
@@ -26,8 +25,7 @@ public class Post {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
-    protected Post() {
-    }
+    protected Post() {}
 
     public Post(Pet pet, String caption, String imageKey) {
         this.pet = pet;
@@ -42,12 +40,28 @@ public class Post {
         }
     }
 
-    public Long getId() { return id; }
-    public Pet getPet() { return pet; }
-    public String getCaption() { return caption; }
-    public String getImageKey() { return imageKey; }
-    public Instant getCreatedAt() { return createdAt; }
+    public Long getId() {
+        return id;
+    }
+
+    public Pet getPet() {
+        return pet;
+    }
+
+    public String getCaption() {
+        return caption;
+    }
+
+    public String getImageKey() {
+        return imageKey;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 
     /** サンプルデータで投稿日時をずらすために使う。 */
-    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
 }
