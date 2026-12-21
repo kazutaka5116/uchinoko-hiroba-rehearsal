@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 「うちの子ひろば」は、飼い主がペットのアカウントを作って写真を投稿し合うペット SNS。AI 駆動開発ワークショップの題材で、コミットメッセージにある H-1〜H-4 はワークショップの段階を指す（例：CI の `ci.yml` は H-4 で受講者が AI に作らせるため、あえて置いていない）。コード中のコメント・エラーメッセージ・UI 文言はすべて日本語で書く。
 
+画面に関わる変更は `cd e2e && npm test` を通す（E2E は Hook で実行されない）。
+
 - バックエンド：Java 21 / Spring Boot 3.5 / Spring Security / Spring Data JPA / Flyway（`backend/`、ポート 8080）
 - フロントエンド：React 19 / TypeScript / Vite / React Router 7（`frontend/`、ポート 5173）
 - DB：PostgreSQL 16（`docker-compose.yml`。macOS は Podman、Linux/CI は Docker）
@@ -44,7 +46,7 @@ cd frontend && npm run format     # Prettier で整形（e2e も同じ）。検�
 
 ### API 仕様書
 
-API 仕様書は `docs/openapi.yaml`。正はコードで、仕様書はコードから作った読むための資料。API を変えたら、コードから作り直して `npx @redocly/cli lint docs/openapi.yaml` を通す。
+API 仕様書は `docs/openapi.yaml`。正はコードで、仕様書はコードから作った読むための資料。API を変えたら、コードから作り直す。
 
 ### テスト
 
