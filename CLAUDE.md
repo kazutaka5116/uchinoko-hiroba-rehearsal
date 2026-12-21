@@ -25,10 +25,15 @@ cd frontend && npm run build      # 型チェック + 本番ビルド
 
 cd backend && ./mvnw test         # API テスト（Karate。DB は Testcontainers の PostgreSQL）
 cd e2e && npm test                # E2E テスト（Cucumber + Playwright。専用の DB・バックエンド・フロントを別ポートで起動）
+
+./check.sh                        # コミット前の確認をまとめて実行（整形・検査・型チェック・仕様書の確認・API テスト。E2E は含めない）
+cd backend && ./mvnw spotless:apply    # Java の整形（palantir-java-format）。検査は ./mvnw checkstyle:check（ルールは config/checkstyle.xml）
+cd frontend && npm run format     # Prettier で整形（e2e も同じ）。検査は npm run lint（ESLint）
 ```
 
 - コンテナエンジンの選択は `scripts/container.sh`（`CONTAINER_ENGINE=podman|docker` で明示できる）。Podman はマシンの起動（`podman machine start`）が必要
-- リンターと単体テストの環境は、まだ無い
+- 単体テストの環境は、まだ無い
+- Formatter・Linter のルールは最小限で始めている。ルールを足すときは、今のコードで大量の違反が出ないか確かめてから
 - データの初期化：`podman compose down -v && rm -rf backend/uploads` の後にバックエンドを起動すると、サンプルデータが入り直す。サンプルアカウントは `hana@example.com` / `taro@example.com` / `yuki@example.com`（パスワードはすべて `password123`）
 
 ## アーキテクチャ
