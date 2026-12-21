@@ -22,10 +22,13 @@ cd backend && ./mvnw package           # ビルド
 cd frontend && npm run dev        # フロントエンドだけ起動
 cd frontend && npm run typecheck  # 型チェック（tsc --noEmit）
 cd frontend && npm run build      # 型チェック + 本番ビルド
+
+cd backend && ./mvnw test         # API テスト（Karate。DB は Testcontainers の PostgreSQL）
+cd e2e && npm test                # E2E テスト（Cucumber + Playwright。専用の DB・バックエンド・フロントを別ポートで起動）
 ```
 
 - コンテナエンジンの選択は `scripts/container.sh`（`CONTAINER_ENGINE=podman|docker` で明示できる）。Podman はマシンの起動（`podman machine start`）が必要
-- テスト・リンターは現時点で存在しない（`backend/src/test` も、フロントのテスト環境も無い）
+- リンターと単体テストの環境は、まだ無い
 - データの初期化：`podman compose down -v && rm -rf backend/uploads` の後にバックエンドを起動すると、サンプルデータが入り直す。サンプルアカウントは `hana@example.com` / `taro@example.com` / `yuki@example.com`（パスワードはすべて `password123`）
 
 ## アーキテクチャ
@@ -37,6 +40,15 @@ cd frontend && npm run build      # 型チェック + 本番ビルド
 ### API 仕様書
 
 API 仕様書は `docs/openapi.yaml`。正はコードで、仕様書はコードから作った読むための資料。API を変えたら、コードから作り直して `npx @redocly/cli lint docs/openapi.yaml` を通す。
+
+### テスト
+
+テストを書く・直す前に `docs/test-strategy.md` を読む。要点は次のとおり。
+
+- API 層（Karate）を一番厚くする。E2E は主な流れだけに絞る
+- 迷ったら、確かめられる中で一番下の層に書く
+- DB と Spring Security は偽物にしない。偽物にしてよいのは時刻（`Clock`）とアップロード先くらい
+- 不安定なテストは `@flaky` で隔離して直す
 
 ### 認証（`backend/.../auth/`）
 

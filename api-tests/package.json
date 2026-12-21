@@ -2,14 +2,11 @@
   "name": "uchinoko-hiroba-api-tests",
   "private": true,
   "type": "module",
-  "description": "docs/openapi.yaml と実装が合っているかを確かめるスクリプトと API テスト",
+  "description": "コードのエンドポイントが docs/openapi.yaml にすべて載っているかを確かめるスクリプト（API テストは backend の Karate に移した）",
   "scripts": {
-    "check-endpoints": "node check-endpoints.mjs",
-    "test": "node --test --test-reporter=spec api.test.mjs"
+    "check-endpoints": "node check-endpoints.mjs"
   },
   "devDependencies": {
-    "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1",
     "yaml": "^2.6.1"
   }
 }
