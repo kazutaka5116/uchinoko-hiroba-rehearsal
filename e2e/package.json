@@ -1,0 +1,30 @@
+{
+  "name": "uchinoko-hiroba-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "./run.sh",
+    "test:auth": "./run.sh features/auth.feature",
+    "cucumber": "cucumber-js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "12.9.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.6",
+    "@types/pg": "8.23.1",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.0",
+    "pg": "8.23.1",
+    "prettier": "3.10.3",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
+  }
+}

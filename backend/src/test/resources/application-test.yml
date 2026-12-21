@@ -1,0 +1,4 @@
+app:
+  upload-dir: ${java.io.tmpdir}/uchinoko-hiroba-test-uploads
+  seed:
+    enabled: false

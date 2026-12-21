@@ -1,0 +1,18 @@
+# E2E テスト専用の DB。データは tmpfs に置くので、止めると消える（毎回まっさらから始まる）
+name: uchinoko-hiroba-e2e
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: hiroba
+      POSTGRES_USER: hiroba
+      POSTGRES_PASSWORD: hiroba
+    ports:
+      - '15432:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U hiroba -d hiroba']
+      interval: 2s
+      timeout: 3s
+      retries: 30

@@ -1,9 +1,8 @@
 package jp.uchinoko.hiroba.post;
 
 import jakarta.persistence.*;
-import jp.uchinoko.hiroba.user.User;
-
 import java.time.Instant;
+import jp.uchinoko.hiroba.user.User;
 
 @Entity
 @Table(name = "likes")
@@ -24,8 +23,7 @@ public class Like {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
-    protected Like() {
-    }
+    protected Like() {}
 
     public Like(User user, Post post) {
         this.user = user;
@@ -37,7 +35,15 @@ public class Like {
         createdAt = Instant.now();
     }
 
-    public Long getId() { return id; }
-    public User getUser() { return user; }
-    public Post getPost() { return post; }
+    public Long getId() {
+        return id;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public Post getPost() {
+        return post;
+    }
 }

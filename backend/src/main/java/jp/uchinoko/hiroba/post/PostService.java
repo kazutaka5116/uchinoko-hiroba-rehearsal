@@ -1,5 +1,10 @@
 package jp.uchinoko.hiroba.post;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import jp.uchinoko.hiroba.common.Counts;
 import jp.uchinoko.hiroba.common.Errors;
 import jp.uchinoko.hiroba.follow.FollowRepository;
@@ -16,12 +21,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-
 @Service
 @Transactional(readOnly = true)
 public class PostService {
@@ -37,9 +36,15 @@ public class PostService {
     private final PetService petService;
     private final ImageStorage images;
 
-    public PostService(PostRepository posts, LikeRepository likes, CommentRepository comments,
-                       FollowRepository follows, PetRepository pets, UserRepository users,
-                       PetService petService, ImageStorage images) {
+    public PostService(
+            PostRepository posts,
+            LikeRepository likes,
+            CommentRepository comments,
+            FollowRepository follows,
+            PetRepository pets,
+            UserRepository users,
+            PetService petService,
+            ImageStorage images) {
         this.posts = posts;
         this.likes = likes;
         this.comments = comments;
@@ -57,14 +62,14 @@ public class PostService {
         if (petIds.isEmpty()) {
             return List.of();
         }
-        return toResponses(posts.findByPetIdInOrderByCreatedAtDescIdDesc(petIds, PageRequest.of(page, PAGE_SIZE)),
-                userId);
+        return toResponses(
+                posts.findByPetIdInOrderByCreatedAtDescIdDesc(petIds, PageRequest.of(page, PAGE_SIZE)), userId);
     }
 
     public List<PostResponse> listByPet(Long petId, Long viewerId, int page) {
         petService.find(petId);
-        return toResponses(posts.findByPetIdOrderByCreatedAtDescIdDesc(petId, PageRequest.of(page, PAGE_SIZE)),
-                viewerId);
+        return toResponses(
+                posts.findByPetIdOrderByCreatedAtDescIdDesc(petId, PageRequest.of(page, PAGE_SIZE)), viewerId);
     }
 
     public PostResponse get(Long postId, Long viewerId) {
@@ -142,16 +147,17 @@ public class PostService {
         Map<Long, Long> commentCounts = Counts.toMap(comments.countByPostIds(ids));
         Set<Long> liked = new HashSet<>(likes.findLikedPostIds(viewerId, ids));
 
-        return list.stream().map(post -> new PostResponse(
-                post.getId(),
-                PetSummary.from(post.getPet()),
-                post.getCaption(),
-                ImageStorage.url(post.getImageKey()),
-                post.getCreatedAt(),
-                likeCounts.getOrDefault(post.getId(), 0L),
-                liked.contains(post.getId()),
-                commentCounts.getOrDefault(post.getId(), 0L),
-                post.getPet().isOwnedBy(viewerId)
-        )).toList();
+        return list.stream()
+                .map(post -> new PostResponse(
+                        post.getId(),
+                        PetSummary.from(post.getPet()),
+                        post.getCaption(),
+                        ImageStorage.url(post.getImageKey()),
+                        post.getCreatedAt(),
+                        likeCounts.getOrDefault(post.getId(), 0L),
+                        liked.contains(post.getId()),
+                        commentCounts.getOrDefault(post.getId(), 0L),
+                        post.getPet().isOwnedBy(viewerId)))
+                .toList();
     }
 }

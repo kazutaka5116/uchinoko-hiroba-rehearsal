@@ -53,8 +53,7 @@ export function PostPage() {
           {comments.map((c) => (
             <li key={c.id} className="comment">
               <div>
-                <strong>{c.user.displayName}</strong>{' '}
-                <span className="muted small">{formatDateTime(c.createdAt)}</span>
+                <strong>{c.user.displayName}</strong> <span className="muted small">{formatDateTime(c.createdAt)}</span>
               </div>
               <p>{c.body}</p>
               {c.mine && (
@@ -66,12 +65,7 @@ export function PostPage() {
           ))}
         </ul>
         <form className="comment-form" onSubmit={handleSubmit}>
-          <input
-            placeholder="コメントを書く"
-            value={body}
-            maxLength={500}
-            onChange={(e) => setBody(e.target.value)}
-          />
+          <input placeholder="コメントを書く" value={body} maxLength={500} onChange={(e) => setBody(e.target.value)} />
           <button className="btn" type="submit" disabled={!body.trim()}>
             送信
           </button>

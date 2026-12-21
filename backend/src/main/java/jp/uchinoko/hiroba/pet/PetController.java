@@ -1,6 +1,7 @@
 package jp.uchinoko.hiroba.pet;
 
 import jakarta.validation.Valid;
+import java.util.List;
 import jp.uchinoko.hiroba.auth.AuthUser;
 import jp.uchinoko.hiroba.pet.PetDtos.PetRequest;
 import jp.uchinoko.hiroba.pet.PetDtos.PetResponse;
@@ -9,8 +10,6 @@ import org.springframework.http.MediaType;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api")
@@ -40,15 +39,14 @@ public class PetController {
     }
 
     @PutMapping("/pets/{id}")
-    public PetResponse update(@PathVariable Long id, @Valid @RequestBody PetRequest req,
-                              @AuthenticationPrincipal AuthUser me) {
+    public PetResponse update(
+            @PathVariable Long id, @Valid @RequestBody PetRequest req, @AuthenticationPrincipal AuthUser me) {
         return petService.update(id, req, me.getId());
     }
 
     @PostMapping(path = "/pets/{id}/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public PetResponse updateAvatar(@PathVariable Long id,
-                                    @RequestParam("image") MultipartFile image,
-                                    @AuthenticationPrincipal AuthUser me) {
+    public PetResponse updateAvatar(
+            @PathVariable Long id, @RequestParam("image") MultipartFile image, @AuthenticationPrincipal AuthUser me) {
         return petService.updateAvatar(id, image, me.getId());
     }
 

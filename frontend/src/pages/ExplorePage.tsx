@@ -32,7 +32,9 @@ export function ExplorePage() {
       {pets === null && <p className="center muted">読み込み中…</p>}
       {pets?.length === 0 && <p className="center muted">見つかりませんでした</p>}
       <ul className="pet-list">
-        {pets?.map((pet) => <PetListItem key={pet.id} pet={pet} onChange={replace} />)}
+        {pets?.map((pet) => (
+          <PetListItem key={pet.id} pet={pet} onChange={replace} />
+        ))}
       </ul>
     </div>
   )

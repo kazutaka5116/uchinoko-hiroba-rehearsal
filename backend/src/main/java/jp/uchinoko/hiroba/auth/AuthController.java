@@ -27,25 +27,23 @@ public class AuthController {
     public record RegisterRequest(
             @NotBlank @Email @Size(max = 255) String email,
             @NotBlank @Size(min = 8, max = 100) String password,
-            @NotBlank @Size(max = 50) String displayName) {
-    }
+            @NotBlank @Size(max = 50) String displayName) {}
 
     public record LoginRequest(
-            @NotBlank String email,
-            @NotBlank String password) {
-    }
+            @NotBlank String email, @NotBlank String password) {}
 
-    public record MeResponse(Long id, String email, String displayName) {
-    }
+    public record MeResponse(Long id, String email, String displayName) {}
 
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final SecurityContextRepository securityContextRepository;
 
-    public AuthController(UserRepository users, PasswordEncoder passwordEncoder,
-                          AuthenticationManager authenticationManager,
-                          SecurityContextRepository securityContextRepository) {
+    public AuthController(
+            UserRepository users,
+            PasswordEncoder passwordEncoder,
+            AuthenticationManager authenticationManager,
+            SecurityContextRepository securityContextRepository) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
@@ -55,18 +53,21 @@ public class AuthController {
     /** ユーザー登録。登録後はそのままログイン状態になる。 */
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    public MeResponse register(@Valid @RequestBody RegisterRequest req,
-                               HttpServletRequest request, HttpServletResponse response) {
+    public MeResponse register(
+            @Valid @RequestBody RegisterRequest req, HttpServletRequest request, HttpServletResponse response) {
         if (users.existsByEmailIgnoreCase(req.email())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "このメールアドレスはすでに登録されています");
         }
-        users.save(new User(req.email().trim(), passwordEncoder.encode(req.password()), req.displayName().trim()));
+        users.save(new User(
+                req.email().trim(),
+                passwordEncoder.encode(req.password()),
+                req.displayName().trim()));
         return login(new LoginRequest(req.email(), req.password()), request, response);
     }
 
     @PostMapping("/login")
-    public MeResponse login(@Valid @RequestBody LoginRequest req,
-                            HttpServletRequest request, HttpServletResponse response) {
+    public MeResponse login(
+            @Valid @RequestBody LoginRequest req, HttpServletRequest request, HttpServletResponse response) {
         Authentication auth = authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken.unauthenticated(req.email(), req.password()));
 

@@ -23,7 +23,9 @@ export function MyPetsPage() {
       </div>
       {myPets?.length === 0 && <p className="muted">まだ登録されていません。</p>}
       <ul className="pet-list">
-        {myPets?.map((pet) => <PetListItem key={pet.id} pet={pet} onChange={() => {}} />)}
+        {myPets?.map((pet) => (
+          <PetListItem key={pet.id} pet={pet} onChange={() => {}} />
+        ))}
       </ul>
 
       <h2>フォロー中の子</h2>

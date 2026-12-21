@@ -6,6 +6,12 @@ backend/uploads/
 frontend/node_modules/
 frontend/dist/
 
+# api-tests
+api-tests/node_modules/
+
+# Claude Code の Hook の状態（.claude/hooks/lib.sh）
+.claude/.hook-state/
+
 # IDE / OS
 .idea/
 .vscode/

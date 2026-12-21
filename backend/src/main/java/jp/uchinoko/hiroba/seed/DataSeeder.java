@@ -1,5 +1,7 @@
 package jp.uchinoko.hiroba.seed;
 
+import java.time.Duration;
+import java.time.Instant;
 import jp.uchinoko.hiroba.follow.Follow;
 import jp.uchinoko.hiroba.follow.FollowRepository;
 import jp.uchinoko.hiroba.pet.Pet;
@@ -21,9 +23,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.Duration;
-import java.time.Instant;
 
 /**
  * 起動時、DB にユーザーが1人もいなければサンプルデータを入れる。
@@ -48,8 +47,14 @@ public class DataSeeder implements ApplicationRunner {
     private final CommentRepository comments;
     private final PasswordEncoder passwordEncoder;
 
-    public DataSeeder(UserRepository users, PetRepository pets, FollowRepository follows, PostRepository posts,
-                      LikeRepository likes, CommentRepository comments, PasswordEncoder passwordEncoder) {
+    public DataSeeder(
+            UserRepository users,
+            PetRepository pets,
+            FollowRepository follows,
+            PostRepository posts,
+            LikeRepository likes,
+            CommentRepository comments,
+            PasswordEncoder passwordEncoder) {
         this.users = users;
         this.pets = pets;
         this.follows = follows;
@@ -123,8 +128,8 @@ public class DataSeeder implements ApplicationRunner {
         return users.save(new User(email, passwordEncoder.encode(PASSWORD), displayName));
     }
 
-    private Pet pet(User owner, String name, Species species, String bio, String imageName,
-                    int year, int month, int day) {
+    private Pet pet(
+            User owner, String name, Species species, String bio, String imageName, int year, int month, int day) {
         Pet pet = new Pet(owner, name, species);
         pet.setBio(bio);
         pet.setAvatarKey("seed-avatar-" + imageName + ".svg");
